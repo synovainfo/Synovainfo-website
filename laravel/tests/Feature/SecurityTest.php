@@ -116,6 +116,122 @@ class SecurityTest extends TestCase
         $this->assertSame('<p>Hello <strong>world</strong></p>', RichTextSanitizer::clean('<p>Hello <strong>world</strong></p>'));
     }
 
+    public function test_demoted_user_loses_super_admin_privileges(): void
+    {
+        $superAdmin = $this->user('SUPER_ADMIN');
+        $target = $this->user('SUPER_ADMIN');
+        \App\Models\Role::create(['name' => 'Super Admin', 'guard_name' => 'web']);
+        \App\Models\Role::create(['name' => 'Viewer', 'guard_name' => 'web']);
+        $target->assignRole('Super Admin');
+
+        $this->actingAs($superAdmin)->put("/admin/users/{$target->id}", [
+            'name' => $target->name,
+            'email' => $target->email,
+            'role' => 'VIEWER',
+            'is_active' => 1,
+        ])->assertRedirect('/admin/users');
+
+        $target->refresh();
+        $this->assertSame(\App\Enums\UserRole::VIEWER, $target->effectiveRole());
+        $this->actingAs($target)->get('/admin/users')->assertForbidden();
+    }
+
+    public function test_viewer_cannot_open_create_or_edit_forms(): void
+    {
+        $viewer = $this->user('VIEWER');
+        $this->actingAs($viewer)->get('/admin/pages/create')->assertForbidden();
+    }
+
+    public function test_unpublished_content_is_not_exposed_publicly(): void
+    {
+        $author = $this->user('EDITOR');
+        $category = \App\Models\BlogCategory::create([
+            'name' => 'Engineering',
+            'slug' => 'engineering',
+        ]);
+
+        \App\Models\BlogPost::create([
+            'title' => 'Draft Secret',
+            'slug' => 'draft-secret',
+            'content' => '<p>Draft</p>',
+            'status' => 'DRAFT',
+            'category_id' => $category->id,
+            'author_id' => $author->id,
+        ]);
+        \App\Models\Page::create([
+            'title' => 'Draft Page',
+            'slug' => 'draft-page',
+            'status' => \App\Enums\PageStatus::DRAFT,
+            'author_id' => $author->id,
+        ]);
+        \App\Models\Career::create([
+            'title' => 'Closed Role',
+            'slug' => 'closed-role',
+            'department' => 'Engineering',
+            'location' => 'Pune',
+            'type' => \App\Enums\CareerType::FULL_TIME->value,
+            'description' => '<p>Closed</p>',
+            'status' => false,
+        ]);
+
+        $this->get('/blog/draft-secret')->assertNotFound();
+        $this->get('/draft-page')->assertNotFound();
+        $this->get('/careers/closed-role')->assertNotFound();
+    }
+
+    public function test_newsletter_subscription_works_and_respects_honeypot(): void
+    {
+        $this->post('/newsletter/subscribe', [
+            'newsletter_email' => 'bot@example.com',
+            \App\Support\FormGuard::HONEYPOT => 'spam-site.example',
+        ])->assertRedirect();
+        $this->assertDatabaseMissing('subscribers', ['email' => 'bot@example.com']);
+
+        $this->post('/newsletter/subscribe', [
+            'newsletter_email' => 'Reader@Example.com',
+        ])->assertRedirect();
+        $this->assertDatabaseHas('subscribers', [
+            'email' => 'reader@example.com',
+            'status' => 'subscribed',
+        ]);
+    }
+
+    public function test_admin_actions_write_audit_logs(): void
+    {
+        $editor = $this->user('EDITOR');
+
+        $this->actingAs($editor)->post('/admin/tags', [
+            'name' => 'Cloud',
+            'slug' => 'cloud',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('audit_logs', [
+            'user_id' => $editor->id,
+            'action' => 'CREATE',
+            'resource' => 'Tag',
+        ]);
+    }
+
+    public function test_media_search_with_mime_filter_respects_operator_precedence(): void
+    {
+        $editor = $this->user('EDITOR');
+
+        \App\Models\Media::create([
+            'name' => 'report-doc',
+            'file_name' => 'report-doc.pdf',
+            'mime_type' => 'application/pdf',
+            'disk' => 'public',
+            'path' => 'media/report-doc.pdf',
+            'url' => '/storage/media/report-doc.pdf',
+            'size' => 1024,
+            'uploaded_by_id' => $editor->id,
+        ]);
+
+        $response = $this->actingAs($editor)->get('/admin/media?search=report&mime=image');
+        $response->assertOk();
+        $response->assertDontSee('report-doc.pdf');
+    }
+
     protected function tearDown(): void
     {
         RateLimiter::clear('login');

@@ -13,11 +13,7 @@ class DownloadController extends Controller
     {
         $query = Download::query()->latest('created_at');
 
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('title', 'like', "%{$search}%")
-                ->orWhere('category', 'like', "%{$search}%");
-        }
+        $this->applySearch($query, $request, ['title', 'category']);
 
         $downloads = $query->paginate(10);
 

@@ -16,11 +16,7 @@ class PortfolioController extends Controller
     {
         $query = Portfolio::query()->latest('created_at');
 
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('title', 'like', "%{$search}%")
-                  ->orWhere('client_name', 'like', "%{$search}%");
-        }
+        $this->applySearch($query, $request, ['title', 'client_name']);
 
         $portfolios = $query->paginate(15);
         if ($request->wantsJson()) {

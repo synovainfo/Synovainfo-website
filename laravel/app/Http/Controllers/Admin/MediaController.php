@@ -17,14 +17,11 @@ class MediaController extends Controller
     {
         $query = Media::query()->latest();
 
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('name', 'like', "%{$search}%")
-                  ->orWhere('file_name', 'like', "%{$search}%");
-        }
+        $this->applySearch($query, $request, ['name', 'file_name']);
 
-        if ($request->has('mime')) {
-            $query->where('mime_type', 'like', $request->get('mime') . '%');
+        if ($request->filled('mime')) {
+            $mime = mb_substr((string) $request->input('mime'), 0, 100);
+            $query->where('mime_type', 'like', $mime.'%');
         }
 
         $mediaItems = $query->paginate(24);

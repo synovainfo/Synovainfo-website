@@ -5,4 +5,4 @@
 * Admin roles: VIEWER (read-only) < EDITOR (content) < ADMIN (leads, contacts, CVs) < SUPER_ADMIN (users, settings). Give people the lowest role they need.
 * Create the first admin with `ADMIN_EMAIL=… ADMIN_PASSWORD=… php artisan db:seed --class=AdminUserSeeder`. There is no default password.
 * Run `php artisan test` before every deploy — `tests/Feature/SecurityTest.php` checks headers, rate limits, roles and the HTML sanitizer.
-* Report a vulnerability: security@synovainfotech.com
+* Report a vulnerability: security@synovainfo.com

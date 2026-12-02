@@ -58,8 +58,7 @@ next-env.d.ts
 /src/generated/prisma
 .codegraph/
 .omo/
-AGENTS.md 
-<<<<<<< HEAD
+AGENTS.md
 
 # Laravel
 /laravel/vendor/
@@ -70,10 +69,7 @@ AGENTS.md
 /laravel/storage/framework/views/*
 /laravel/storage/logs/*
 /laravel_scaffold/
-=======
 claude.md
-*.txt
->>>>>>> c05ecdb6ad438865977435b644e98e5f97a9d67f
 
 
 # --- security: never commit these ---

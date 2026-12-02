@@ -23,7 +23,9 @@ class CareerController extends Controller
 
     public function show(string $slug): View
     {
-        $career = Career::where('slug', $slug)->firstOrFail();
+        $career = Career::where('slug', $slug)
+            ->whereIn('status', [1, '1', true])
+            ->firstOrFail();
 
         return view('careers.show', compact('career'));
     }
@@ -33,7 +35,9 @@ class CareerController extends Controller
      */
     public function apply(Request $request, string $slug): RedirectResponse
     {
-        $career = Career::where('slug', $slug)->firstOrFail();
+        $career = Career::where('slug', $slug)
+            ->whereIn('status', [1, '1', true])
+            ->firstOrFail();
 
         // Silent drop for bots that fill the hidden honeypot field.
         if (FormGuard::isBot($request)) {

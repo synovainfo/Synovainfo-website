@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Support\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -54,6 +55,7 @@ class LoginController extends Controller
                 'user_id' => $user->getAuthIdentifier(),
                 'ip' => $request->ip(),
             ]);
+            AuditLogger::record('LOGIN', 'User', (string) $user->getAuthIdentifier(), [], (string) $user->getAuthIdentifier(), $request);
 
             return redirect()->intended('/admin');
         }
@@ -69,6 +71,9 @@ class LoginController extends Controller
 
     public function logout(Request $request)
     {
+        $userId = Auth::id();
+        AuditLogger::record('LOGOUT', 'User', $userId ? (string) $userId : null, [], $userId ? (string) $userId : null, $request);
+
         Auth::logout();
 
         $request->session()->invalidate();

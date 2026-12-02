@@ -17,11 +17,7 @@ class PageController extends Controller
     {
         $query = Page::query()->latest('created_at');
 
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('title', 'like', "%{$search}%")
-                ->orWhere('slug', 'like', "%{$search}%");
-        }
+        $this->applySearch($query, $request, ['title', 'slug']);
 
         $pages = $query->paginate(10);
 
@@ -62,7 +58,7 @@ class PageController extends Controller
         if ($request->wantsJson()) {
             return response()->json([
                 'success' => true,
-                'data' => Page::latest()->first(), // We need the newly created page. Actually, Page::create returns the model, but we didn't assign it.
+                'data' => $page,
             ], 201);
         }
 

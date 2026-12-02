@@ -15,12 +15,8 @@ class IndustryController extends Controller
     public function index(Request $request)
     {
         $query = Industry::query()->latest('created_at');
-        
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('name', 'like', "%{$search}%")
-                  ->orWhere('slug', 'like', "%{$search}%");
-        }
+
+        $this->applySearch($query, $request, ['name', 'slug']);
 
         $industries = $query->paginate(15);
         return view('admin.industries.index', compact('industries'));

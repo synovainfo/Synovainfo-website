@@ -15,13 +15,8 @@ class CareerController extends Controller
     public function index(Request $request)
     {
         $query = Career::query()->latest('created_at');
-        
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('title', 'like', "%{$search}%")
-                  ->orWhere('department', 'like', "%{$search}%")
-                  ->orWhere('location', 'like', "%{$search}%");
-        }
+
+        $this->applySearch($query, $request, ['title', 'department', 'location']);
 
         $careers = $query->paginate(15);
         return view('admin.careers.index', compact('careers'));

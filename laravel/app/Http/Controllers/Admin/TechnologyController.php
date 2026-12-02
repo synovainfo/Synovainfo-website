@@ -11,10 +11,7 @@ class TechnologyController extends Controller
     public function index(\Illuminate\Http\Request $request)
     {
         $query = \App\Models\Technology::query()->latest('created_at');
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('id', 'like', "%$search%");
-        }
+        $this->applySearch($query, $request, ['name', 'slug', 'id']);
         $technologys = $query->paginate(15);
         return view('admin.technologies.index', compact('technologys'));
     }

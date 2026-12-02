@@ -15,12 +15,7 @@ class ContactController extends Controller
     {
         $query = Contact::query()->latest('created_at');
 
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('name', 'like', "%{$search}%")
-                ->orWhere('email', 'like', "%{$search}%")
-                ->orWhere('company', 'like', "%{$search}%");
-        }
+        $this->applySearch($query, $request, ['name', 'email', 'company']);
 
         $contacts = $query->paginate(15);
         return view('admin.contacts.index', compact('contacts'));

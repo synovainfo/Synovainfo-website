@@ -24,7 +24,7 @@ class SecurityHeaders
         /** @var Response $response */
         $response = $next($request);
 
-        $csp = implode('; ', [
+        $directives = [
             "default-src 'self'",
             "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net",
@@ -38,8 +38,13 @@ class SecurityHeaders
             "base-uri 'self'",
             "form-action 'self'",
             "frame-ancestors 'none'",
-            'upgrade-insecure-requests',
-        ]);
+        ];
+
+        if ($request->isSecure() || app()->environment('production')) {
+            $directives[] = 'upgrade-insecure-requests';
+        }
+
+        $csp = implode('; ', $directives);
 
         $headers = [
             'Content-Security-Policy' => $csp,

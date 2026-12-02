@@ -30,8 +30,9 @@ class BlogController extends Controller
     {
         $post = BlogPost::with('author', 'category', 'tags')
             ->where('slug', $slug)
+            ->whereIn('status', ['PUBLISHED', '1', 1])
             ->firstOrFail();
-            
+
         return view('blog.show', compact('post'));
     }
 }

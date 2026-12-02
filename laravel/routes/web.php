@@ -17,6 +17,9 @@ Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'index']
 Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'submit'])
     ->middleware('throttle:forms')
     ->name('contact.submit');
+Route::post('/newsletter/subscribe', [\App\Http\Controllers\NewsletterSubscriptionController::class, 'store'])
+    ->middleware('throttle:forms')
+    ->name('newsletter.subscribe');
 
 Route::prefix('services')->name('services.')->group(function () {
     Route::get('/', [\App\Http\Controllers\ServiceController::class, 'index'])->name('index');
@@ -110,7 +113,7 @@ Route::middleware(['auth', 'role:VIEWER', 'throttle:admin'])->prefix('admin')->n
     // Resources & Media & UI
     Route::resource('resources', \App\Http\Controllers\Admin\ResourceController::class);
     Route::resource('downloads', \App\Http\Controllers\Admin\DownloadController::class);
-    Route::resource('media', \App\Http\Controllers\Admin\MediaController::class);
+    Route::resource('media', \App\Http\Controllers\Admin\MediaController::class)->only(['index', 'store', 'show', 'destroy']);
     Route::resource('menus', \App\Http\Controllers\Admin\MenuController::class);
     Route::resource('gallery-albums', \App\Http\Controllers\Admin\GalleryAlbumController::class);
 
@@ -119,7 +122,7 @@ Route::middleware(['auth', 'role:VIEWER', 'throttle:admin'])->prefix('admin')->n
         Route::resource('career-applications', \App\Http\Controllers\Admin\CareerApplicationController::class)->only(['index', 'show', 'destroy']);
         Route::get('career-applications/{career_application}/resume', [\App\Http\Controllers\Admin\CareerApplicationController::class, 'resume'])
             ->name('career-applications.resume');
-        Route::resource('leads', \App\Http\Controllers\Admin\LeadController::class);
+        Route::resource('leads', \App\Http\Controllers\Admin\LeadController::class)->only(['index', 'show', 'update', 'destroy']);
         Route::resource('contacts', \App\Http\Controllers\Admin\ContactController::class);
         Route::resource('forms', \App\Http\Controllers\Admin\FormController::class);
         Route::resource('newsletters', \App\Http\Controllers\Admin\NewsletterController::class);
@@ -130,7 +133,7 @@ Route::middleware(['auth', 'role:VIEWER', 'throttle:admin'])->prefix('admin')->n
     // ---- System administration: SUPER_ADMIN only ----
     Route::middleware('role:SUPER_ADMIN')->group(function () {
         Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
-        Route::resource('site-configs', \App\Http\Controllers\Admin\SiteConfigController::class);
+        Route::resource('site-configs', \App\Http\Controllers\Admin\SiteConfigController::class)->only(['index', 'store']);
     });
 });
 

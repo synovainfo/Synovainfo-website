@@ -47,7 +47,8 @@ class EnsureRole
             abort(403, 'You do not have permission to access this area.');
         }
 
-        $isWrite = ! in_array($request->method(), ['GET', 'HEAD', 'OPTIONS'], true);
+        $isWrite = ! in_array($request->method(), ['GET', 'HEAD', 'OPTIONS'], true)
+            || $request->routeIs('*.create', '*.edit');
         if ($isWrite && $user->roleLevel() < UserRole::EDITOR->level()) {
             abort(403, 'Your account is read-only.');
         }

@@ -128,14 +128,17 @@
                     </svg>
                     Careers
                 </x-admin.sidebar-link>
+                @if(auth()->user()?->hasAtLeastRole(\App\Enums\UserRole::ADMIN))
                 <x-admin.sidebar-link :href="route('admin.career-applications.index')" :active="request()->routeIs('admin.career-applications.*')">
                     <svg class="mr-3 h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     Applications
                 </x-admin.sidebar-link>
+                @endif
             </div>
 
+            @if(auth()->user()?->hasAtLeastRole(\App\Enums\UserRole::ADMIN))
             <div class="space-y-1 mt-6">
                 <div class="text-xs font-bold uppercase tracking-widest text-slate-500 px-3 mb-2">CRM & Leads</div>
                 <x-admin.sidebar-link :href="route('admin.leads.index')" :active="request()->routeIs('admin.leads.*')">
@@ -181,6 +184,23 @@
                     Downloads
                 </x-admin.sidebar-link>
             </div>
+            @else
+            <div class="space-y-1 mt-6">
+                <div class="text-xs font-bold uppercase tracking-widest text-slate-500 px-3 mb-2">Resources</div>
+                <x-admin.sidebar-link :href="route('admin.resources.index')" :active="request()->routeIs('admin.resources.*')">
+                    <svg class="mr-3 h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Resources
+                </x-admin.sidebar-link>
+                <x-admin.sidebar-link :href="route('admin.downloads.index')" :active="request()->routeIs('admin.downloads.*')">
+                    <svg class="mr-3 h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Downloads
+                </x-admin.sidebar-link>
+            </div>
+            @endif
 
             <div class="space-y-1 mt-6">
                 <div class="text-xs font-bold uppercase tracking-widest text-slate-500 px-3 mb-2">Media & Structure</div>
@@ -204,8 +224,10 @@
                 </x-admin.sidebar-link>
             </div>
 
+            @if(auth()->user()?->hasAtLeastRole(\App\Enums\UserRole::ADMIN))
             <div class="space-y-1 mt-6">
                 <div class="text-xs font-bold uppercase tracking-widest text-slate-500 px-3 mb-2">System</div>
+                @if(auth()->user()?->hasAtLeastRole(\App\Enums\UserRole::SUPER_ADMIN))
                 <x-admin.sidebar-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
                     <svg class="mr-3 h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -218,6 +240,7 @@
                     </svg>
                     Site Settings
                 </x-admin.sidebar-link>
+                @endif
                 <x-admin.sidebar-link :href="route('admin.audit-logs.index')" :active="request()->routeIs('admin.audit-logs.*')">
                     <svg class="mr-3 h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -225,6 +248,7 @@
                     Audit Logs
                 </x-admin.sidebar-link>
             </div>
+            @endif
         </div>
         
         <!-- User Footer in Sidebar -->

@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Enums\UserRole;
+use App\Support\AuditLogger;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -36,6 +38,44 @@ class AppServiceProvider extends ServiceProvider
         Password::defaults(fn () => Password::min(12)->letters()->mixedCase()->numbers()->symbols());
 
         $this->configureRateLimiting();
+        $this->registerAuditListeners();
+    }
+
+    private function registerAuditListeners(): void
+    {
+        $models = [
+            \App\Models\Page::class,
+            \App\Models\BlogPost::class,
+            \App\Models\BlogCategory::class,
+            \App\Models\Tag::class,
+            \App\Models\Service::class,
+            \App\Models\Industry::class,
+            \App\Models\Technology::class,
+            \App\Models\Solution::class,
+            \App\Models\CaseStudy::class,
+            \App\Models\Portfolio::class,
+            \App\Models\TeamMember::class,
+            \App\Models\Career::class,
+            \App\Models\CareerApplication::class,
+            \App\Models\Contact::class,
+            \App\Models\Lead::class,
+            \App\Models\Form::class,
+            \App\Models\Newsletter::class,
+            \App\Models\Subscriber::class,
+            \App\Models\Resource::class,
+            \App\Models\Download::class,
+            \App\Models\Media::class,
+            \App\Models\Menu::class,
+            \App\Models\GalleryAlbum::class,
+        ];
+
+        foreach ($models as $modelClass) {
+            foreach (['created' => 'CREATE', 'updated' => 'UPDATE', 'deleted' => 'DELETE'] as $event => $action) {
+                $modelClass::$event(function (Model $model) use ($action, $modelClass) {
+                    AuditLogger::record($action, class_basename($modelClass), (string) $model->getKey());
+                });
+            }
+        }
     }
 
     private function configureRateLimiting(): void

@@ -13,11 +13,7 @@ class ResourceController extends Controller
     {
         $query = Resource::query()->latest('created_at');
 
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('title', 'like', "%{$search}%")
-                ->orWhere('slug', 'like', "%{$search}%");
-        }
+        $this->applySearch($query, $request, ['title', 'slug']);
 
         $resources = $query->paginate(10);
 

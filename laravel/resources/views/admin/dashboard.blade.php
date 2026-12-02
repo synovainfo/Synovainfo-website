@@ -156,7 +156,7 @@
                                     <h3 class="text-sm font-medium text-slate-900">{{ $log->user->name ?? 'System' }}</h3>
                                     <p class="text-sm text-slate-500">{{ $log->created_at->diffForHumans() }}</p>
                                 </div>
-                                <p class="text-sm text-slate-500">{{ $log->action }} on {{ class_basename($log->auditable_type) }} #{{ $log->auditable_id }}</p>
+                                <p class="text-sm text-slate-500">{{ $log->action }} on {{ $log->resource }}@if($log->resource_id) #{{ $log->resource_id }}@endif</p>
                             </div>
                         </div>
                     </div>

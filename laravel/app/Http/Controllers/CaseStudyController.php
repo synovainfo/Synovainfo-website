@@ -19,8 +19,10 @@ class CaseStudyController extends Controller
 
     public function show(string $slug): View
     {
-        $caseStudy = CaseStudy::where('slug', $slug)->firstOrFail();
-            
+        $caseStudy = CaseStudy::where('slug', $slug)
+            ->whereIn('status', ['PUBLISHED', 1, '1', true])
+            ->firstOrFail();
+
         return view('case-studies.show', compact('caseStudy'));
     }
 }

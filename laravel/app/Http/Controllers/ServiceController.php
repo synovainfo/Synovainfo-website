@@ -16,7 +16,9 @@ class ServiceController extends Controller
 
     public function show(string $slug): View
     {
-        $service = Service::where('slug', $slug)->firstOrFail();
+        $service = Service::where('slug', $slug)
+            ->whereIn('status', [1, '1', true])
+            ->firstOrFail();
         return view('services.show', compact('service'));
     }
 }

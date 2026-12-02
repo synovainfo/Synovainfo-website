@@ -11,10 +11,7 @@ class SolutionController extends Controller
     public function index(\Illuminate\Http\Request $request)
     {
         $query = \App\Models\Solution::query()->latest('created_at');
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('id', 'like', "%$search%");
-        }
+        $this->applySearch($query, $request, ['title', 'slug', 'id']);
         $solutions = $query->paginate(15);
         return view('admin.solutions.index', compact('solutions'));
     }

@@ -15,13 +15,8 @@ class CaseStudyController extends Controller
     public function index(Request $request)
     {
         $query = CaseStudy::query()->latest('created_at');
-        
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('title', 'like', "%{$search}%")
-                  ->orWhere('slug', 'like', "%{$search}%")
-                  ->orWhere('client_name', 'like', "%{$search}%");
-        }
+
+        $this->applySearch($query, $request, ['title', 'slug', 'client_name']);
 
         $caseStudies = $query->paginate(15);
         if ($request->wantsJson()) {

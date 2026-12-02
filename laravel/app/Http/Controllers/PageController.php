@@ -60,7 +60,10 @@ class PageController extends Controller
 
     public function show(string $slug): View
     {
-        $page = Page::where('slug', $slug)->with('sections')->firstOrFail();
+        $page = Page::where('slug', $slug)
+            ->whereIn('status', [\App\Enums\PageStatus::PUBLISHED->value, '1', 1])
+            ->with('sections')
+            ->firstOrFail();
 
         $seo = $this->seo([
             'title' => $page->title ?? null,

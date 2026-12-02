@@ -11,10 +11,7 @@ class TagController extends Controller
     public function index(\Illuminate\Http\Request $request)
     {
         $query = \App\Models\Tag::query()->latest('created_at');
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('id', 'like', "%$search%");
-        }
+        $this->applySearch($query, $request, ['name', 'slug', 'id']);
         $tags = $query->paginate(15);
         if ($request->wantsJson()) {
             return response()->json([

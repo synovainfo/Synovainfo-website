@@ -221,4 +221,29 @@
             </div>
         </div>
     </section>
+
+    @if($page && $page->sections && $page->sections->count() > 0)
+        <section class="py-16 bg-surface">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-10">
+                @foreach($page->sections as $section)
+                    <div class="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-abyss-900 prose-p:text-abyss-900/75">
+                        {!! \App\Support\RichTextSanitizer::clean($section->content) !!}
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    @elseif($page && is_array($page->content) && count($page->content) > 0)
+        <section class="py-16 bg-surface">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-10">
+                @foreach($page->content as $block)
+                    @php($html = is_string($block) ? $block : ($block['body'] ?? $block['content'] ?? $block['text'] ?? ''))
+                    @if($html !== '')
+                        <div class="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-abyss-900 prose-p:text-abyss-900/75">
+                            {!! \App\Support\RichTextSanitizer::clean($html) !!}
+                        </div>
+                    @endif
+                @endforeach
+            </div>
+        </section>
+    @endif
 </x-app-layout>

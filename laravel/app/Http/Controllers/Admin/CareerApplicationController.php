@@ -12,10 +12,7 @@ class CareerApplicationController extends Controller
     public function index(\Illuminate\Http\Request $request)
     {
         $query = \App\Models\CareerApplication::query()->latest('created_at');
-        if ($request->filled('search')) {
-            $search = mb_substr((string) $request->get('search'), 0, 100);
-            $query->where('id', 'like', "%$search%");
-        }
+        $this->applySearch($query, $request, ['name', 'email', 'id']);
         $careerApplications = $query->paginate(15);
         return view('admin.career-applications.index', compact('careerApplications'));
     }

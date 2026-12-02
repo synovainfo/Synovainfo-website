@@ -19,8 +19,10 @@ class PortfolioController extends Controller
 
     public function show(string $slug): View
     {
-        $portfolio = Portfolio::where('slug', $slug)->firstOrFail();
-            
+        $portfolio = Portfolio::where('slug', $slug)
+            ->whereIn('status', ['PUBLISHED', '1', 1])
+            ->firstOrFail();
+
         return view('portfolio.show', compact('portfolio'));
     }
 }

@@ -15,12 +15,8 @@ class ServiceController extends Controller
     public function index(Request $request)
     {
         $query = Service::query()->latest('created_at');
-        
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('title', 'like', "%{$search}%")
-                  ->orWhere('slug', 'like', "%{$search}%");
-        }
+
+        $this->applySearch($query, $request, ['title', 'slug']);
 
         $services = $query->paginate(15);
         return view('admin.services.index', compact('services'));

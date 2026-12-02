@@ -14,14 +14,8 @@ class LeadController extends Controller
     public function index(Request $request)
     {
         $query = LeadModel::query()->latest('created_at');
-        
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('first_name', 'like', "%{$search}%")
-                  ->orWhere('last_name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%")
-                  ->orWhere('company', 'like', "%{$search}%");
-        }
+
+        $this->applySearch($query, $request, ['first_name', 'last_name', 'email', 'company']);
 
         $leads = $query->paginate(15);
         return view('admin.leads.index', compact('leads'));

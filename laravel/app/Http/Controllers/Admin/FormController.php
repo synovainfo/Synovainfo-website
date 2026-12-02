@@ -15,11 +15,7 @@ class FormController extends Controller
     {
         $query = Form::query()->latest('created_at');
 
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('name', 'like', "%{$search}%")
-                ->orWhere('slug', 'like', "%{$search}%");
-        }
+        $this->applySearch($query, $request, ['name', 'slug']);
 
         $forms = $query->paginate(15);
         return view('admin.forms.index', compact('forms'));

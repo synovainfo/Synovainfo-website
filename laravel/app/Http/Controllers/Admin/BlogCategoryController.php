@@ -16,11 +16,7 @@ class BlogCategoryController extends Controller
     {
         $query = BlogCategory::withCount('posts')->latest();
 
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('name', 'like', "%{$search}%")
-                  ->orWhere('slug', 'like', "%{$search}%");
-        }
+        $this->applySearch($query, $request, ['name', 'slug']);
 
         $categories = $query->paginate(15);
         if ($request->wantsJson()) {

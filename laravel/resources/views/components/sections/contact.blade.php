@@ -1,11 +1,16 @@
 @props([
-    'email' => 'contact@synovainfo.com',
-    'phone' => '+91 90118 96656',
+    'email' => null,
+    'phone' => null,
     'badge' => 'Contact Us',
     'title' => 'Ready to Transform Your Enterprise?',
     'subtitle' => 'Get in touch with our architecture team to discuss your next strategic initiative.',
-    'address' => "Fl-24, Trish Manor, Kondhwa Kd,\nnr Kausar Baug, Pune,\nMaharashtra 411048, India"
+    'address' => null
 ])
+@php
+    $email = $email ?? \App\Support\SiteSettings::get('contact_email');
+    $phone = $phone ?? \App\Support\SiteSettings::get('contact_phone');
+    $address = $address ?? \App\Support\SiteSettings::get('office_address');
+@endphp
 
 <section id="contact" class="py-24 bg-surface-muted">
     <div class="max-w-7xl mx-auto px-6 lg:px-12">

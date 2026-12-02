@@ -79,6 +79,12 @@
                 </div>
 
                 <!-- Right Column: Company Info -->
+                @php
+                    $contactEmail = \App\Support\SiteSettings::get('contact_email');
+                    $contactPhone = \App\Support\SiteSettings::get('contact_phone');
+                    $contactAddress = \App\Support\SiteSettings::get('office_address');
+                    $contactTelHref = preg_replace('/[^\d+]/', '', $contactPhone);
+                @endphp
                 <div class="lg:col-span-2">
                     <div class="space-y-4">
                         <a href="https://maps.google.com/?q=Trish+Manor+Kondhwa+Pune" target="_blank" rel="noopener" class="block group relative rounded-2xl border border-surface-border bg-surface p-6 shadow-sm transition-all duration-300 hover:border-ember-500/40 hover:shadow-lg card-lift">
@@ -91,12 +97,12 @@
                                 </div>
                                 <div class="min-w-0 flex-1">
                                     <p class="mb-1 eyebrow text-abyss-900/40">Office Address</p>
-                                    <p class="text-sm leading-relaxed text-abyss-900/80">Fl-24, Trish Manor, Kondhwa Kd, nr Kausar Baug, Pune, Maharashtra 411048, India</p>
+                                    <p class="text-sm leading-relaxed text-abyss-900/80">{{ str_replace("\n", ', ', $contactAddress) }}</p>
                                 </div>
                             </div>
                         </a>
 
-                        <a href="mailto:contact@synovainfo.com" class="block group relative rounded-2xl border border-surface-border bg-surface p-6 shadow-sm transition-all duration-300 hover:border-ember-500/40 hover:shadow-lg card-lift">
+                        <a href="mailto:{{ $contactEmail }}" class="block group relative rounded-2xl border border-surface-border bg-surface p-6 shadow-sm transition-all duration-300 hover:border-ember-500/40 hover:shadow-lg card-lift">
                             <div class="relative z-10 flex items-start gap-4">
                                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ember-50 text-ember-600 transition-colors duration-300 group-hover:bg-ember-100 group-hover:text-ember-700">
                                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -105,12 +111,12 @@
                                 </div>
                                 <div class="min-w-0 flex-1">
                                     <p class="mb-1 eyebrow text-abyss-900/40">Email Us</p>
-                                    <p class="text-sm leading-relaxed text-abyss-900/80 font-mono">contact@synovainfo.com</p>
+                                    <p class="text-sm leading-relaxed text-abyss-900/80 font-mono">{{ $contactEmail }}</p>
                                 </div>
                             </div>
                         </a>
 
-                        <a href="tel:+9102026831122" class="block group relative rounded-2xl border border-surface-border bg-surface p-6 shadow-sm transition-all duration-300 hover:border-ember-500/40 hover:shadow-lg card-lift">
+                        <a href="tel:{{ $contactTelHref }}" class="block group relative rounded-2xl border border-surface-border bg-surface p-6 shadow-sm transition-all duration-300 hover:border-ember-500/40 hover:shadow-lg card-lift">
                             <div class="relative z-10 flex items-start gap-4">
                                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ember-50 text-ember-600 transition-colors duration-300 group-hover:bg-ember-100 group-hover:text-ember-700">
                                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -119,7 +125,7 @@
                                 </div>
                                 <div class="min-w-0 flex-1">
                                     <p class="mb-1 eyebrow text-abyss-900/40">Call Us</p>
-                                    <p class="text-sm leading-relaxed text-abyss-900/80">+91 90118 96656</p>
+                                    <p class="text-sm leading-relaxed text-abyss-900/80">{{ $contactPhone }}</p>
                                 </div>
                             </div>
                         </a>

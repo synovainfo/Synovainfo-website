@@ -6,6 +6,7 @@ use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Http\Requests\Admin\UserRequest;
+use App\Support\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -18,13 +19,7 @@ class UserController extends Controller
     {
         $query = User::query()->latest('created_at');
 
-        if ($request->filled('search')) {
-            $search = mb_substr((string) $request->get('search'), 0, 100);
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%");
-            });
-        }
+        $this->applySearch($query, $request, ['name', 'email']);
 
         $users = $query->paginate(15)->withQueryString();
         return view('admin.users.index', compact('users'));
@@ -48,7 +43,9 @@ class UserController extends Controller
         $data['password'] = Hash::make($data['password']);
         $data['role'] = $data['role'] ?? UserRole::EDITOR->value;
 
-        User::create($data);
+        $user = User::create($data);
+        $this->syncSpatieRole($user, $data['role']);
+        AuditLogger::record('CREATE', 'User', (string) $user->id, ['role' => $data['role']]);
 
         return redirect()->route('admin.users.index')
             ->with('success', 'User created successfully.');
@@ -68,7 +65,8 @@ class UserController extends Controller
     public function edit(User $user)
     {
         $roles = UserRole::labels();
-        $userRole = [$user->role ?? UserRole::EDITOR->value];
+        $currentRole = UserRole::fromLoose($user->role)?->value ?? $user->effectiveRole()->value;
+        $userRole = [$currentRole];
 
         return view('admin.users.edit', compact('user', 'roles', 'userRole'));
     }
@@ -95,7 +93,17 @@ class UserController extends Controller
             $data = \Illuminate\Support\Arr::except($data, ['role', 'is_active']);
         }
 
+        $previousRole = $user->effectiveRole()->value;
         $user->update($data);
+
+        if (! empty($data['role'])) {
+            $this->syncSpatieRole($user, $data['role']);
+        }
+
+        AuditLogger::record('UPDATE', 'User', (string) $user->id, [
+            'previous_role' => $previousRole,
+            'role' => $user->effectiveRole()->value,
+        ]);
 
         return redirect()->route('admin.users.index')
             ->with('success', 'User updated successfully.');
@@ -111,9 +119,25 @@ class UserController extends Controller
                 ->with('error', 'You cannot delete yourself.');
         }
 
+        $targetId = (string) $user->id;
         $user->delete();
+        AuditLogger::record('DELETE', 'User', $targetId);
 
         return redirect()->route('admin.users.index')
             ->with('success', 'User deleted successfully.');
+    }
+
+    private function syncSpatieRole(User $user, string $roleValue): void
+    {
+        $role = UserRole::fromLoose($roleValue);
+        if (! $role) {
+            return;
+        }
+
+        try {
+            $user->syncRoles([$role->label()]);
+        } catch (\Throwable $e) {
+            // Spatie tables/roles may not be seeded yet; users.role remains authoritative.
+        }
     }
 }

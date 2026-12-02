@@ -45,20 +45,20 @@ class User extends Authenticatable
     }
 
     /**
-     * Effective role: the `role` column (Prisma schema) when present,
-     * otherwise the highest Spatie role assigned. Unknown = VIEWER.
+     * Effective role: the `role` column is authoritative when present;
+     * otherwise fall back to the highest Spatie role assigned. Unknown = VIEWER.
      */
     public function effectiveRole(): \App\Enums\UserRole
     {
-        $candidates = [];
-
         $column = $this->getAttribute('role');
         if ($column instanceof \App\Enums\UserRole) {
-            $candidates[] = $column;
-        } elseif (is_string($column) && ($r = \App\Enums\UserRole::fromLoose($column))) {
-            $candidates[] = $r;
+            return $column;
+        }
+        if (is_string($column) && ($r = \App\Enums\UserRole::fromLoose($column))) {
+            return $r;
         }
 
+        $candidates = [];
         try {
             foreach ($this->getRoleNames() as $name) {
                 if ($r = \App\Enums\UserRole::fromLoose($name)) {
@@ -66,7 +66,7 @@ class User extends Authenticatable
                 }
             }
         } catch (\Throwable $e) {
-            // Spatie tables missing — fall back to the column only.
+            // Spatie tables missing — fall back to VIEWER.
         }
 
         usort($candidates, fn ($a, $b) => $b->level() <=> $a->level());

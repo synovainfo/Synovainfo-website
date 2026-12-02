@@ -11,11 +11,7 @@ class SubscriberController extends Controller
     public function index(\Illuminate\Http\Request $request)
     {
         $query = \App\Models\Subscriber::query()->latest('created_at');
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('email', 'like', "%$search%")
-                ->orWhere('name', 'like', "%$search%");
-        }
+        $this->applySearch($query, $request, ['email', 'name']);
         $subscribers = $query->paginate(15);
         return view('admin.subscribers.index', compact('subscribers'));
     }

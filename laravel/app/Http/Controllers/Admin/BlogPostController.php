@@ -18,11 +18,7 @@ class BlogPostController extends Controller
     {
         $query = BlogPost::with('category', 'author')->latest('created_at');
 
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('title', 'like', "%{$search}%")
-                ->orWhere('slug', 'like', "%{$search}%");
-        }
+        $this->applySearch($query, $request, ['title', 'slug']);
 
         $posts = $query->paginate(15);
 
@@ -60,12 +56,12 @@ class BlogPostController extends Controller
         $data['author_id'] = auth()->id();
         $data['content'] = RichTextSanitizer::clean($data['content'] ?? null);
 
-        BlogPost::create($data);
+        $post = BlogPost::create($data);
 
         if ($request->wantsJson()) {
             return response()->json([
                 'success' => true,
-                'data' => BlogPost::latest()->first()
+                'data' => $post,
             ], 201);
         }
 
