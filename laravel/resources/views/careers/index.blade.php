@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="title">Careers</x-slot>
-    <x-slot name="description">Join Synova Infotech Infotech — engineering careers in enterprise software, cloud platforms, AI systems, and cybersecurity. Pune & remote roles.</x-slot>
+    <x-slot name="description">Join Synova Infotech — engineering careers in enterprise software, cloud platforms, AI systems, and cybersecurity. Pune & remote roles.</x-slot>
 
     @php
         $mappedPositions = $careers->map(function($career) {

@@ -6,6 +6,12 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $title ?? 'Admin Dashboard' }} | Synova Infotech</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/global/favicon.svg') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/global/favicon-32.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/global/apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    <script defer src="{{ asset('vendor/alpine/alpine-3.13.3.min.js') }}"></script>
 
     <!-- Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -28,7 +34,7 @@
         <!-- Logo -->
         <div class="flex h-16 items-center px-6 bg-slate-950 shrink-0 border-b border-slate-800">
             <a href="{{ route('admin.dashboard') }}" class="font-outfit font-bold text-xl tracking-tight text-white flex items-center gap-2">
-                SYNOVAINFOTECH<span class="text-orange-500">.</span> <span class="text-xs font-semibold text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md ml-2 tracking-widest uppercase">Admin</span>
+                <x-brand-logo :size="32" :sub="false" /> <span class="text-xs font-semibold text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md ml-2 tracking-widest uppercase">Admin</span>
             </a>
         </div>
 

@@ -53,7 +53,7 @@
         <section class="py-16">
             <div class="max-w-7xl mx-auto px-4">
                 @foreach($page->sections as $section)
-                    {!! $section->content !!}
+                    {!! \App\Support\RichTextSanitizer::clean($section->content) !!}
                 @endforeach
             </div>
         </section>

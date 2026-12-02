@@ -24,8 +24,8 @@ class PageController extends Controller
 
         $seo = $this->seo([
             'title' => 'About Us — Enterprise Technology Consulting',
-            'description' => 'Synova Infotech Infotech is a premier enterprise technology consultancy specializing in large-scale digital transformation, custom ecosystem development, and AI-driven capability realization for Fortune 500 environments.',
-            'keywords' => 'about Synova Infotech Infotech, enterprise technology consultancy, digital transformation company, IT consulting Pune, technology leadership',
+            'description' => 'Synova Infotech is a premier enterprise technology consultancy specializing in large-scale digital transformation, custom ecosystem development, and AI-driven capability realization for Fortune 500 environments.',
+            'keywords' => 'about Synova Infotech, enterprise technology consultancy, digital transformation company, IT consulting Pune, technology leadership',
             'ogImage' => 'images/global/og-about.png',
         ]);
 

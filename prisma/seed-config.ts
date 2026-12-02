@@ -5,7 +5,7 @@
 export const seedConfig = {
   admin: {
     email: "admin@synovainfo.com",
-    password: process.env.SEED_ADMIN_PASSWORD || "Admin@Synova2026!",
+    password: process.env.SEED_ADMIN_PASSWORD ?? (() => { throw new Error("Set SEED_ADMIN_PASSWORD before seeding"); })(),
     name: "Super Admin",
   },
   site: {

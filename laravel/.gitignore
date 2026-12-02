@@ -21,3 +21,10 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+# --- security ---
+/database/*.sqlite
+*.tar.gz
+*.zip
+*.sql
+.env.*
+!.env.example

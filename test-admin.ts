@@ -22,7 +22,7 @@ async function run() {
   const formData = new URLSearchParams();
   formData.append("csrfToken", csrfToken);
   formData.append("email", "admin@synovainfotech.com");
-  formData.append("password", "Admin@Synova2026!");
+  formData.append("password", process.env.ADMIN_PASSWORD ?? "");
   formData.append("redirect", "false");
 
   console.log("\nAttempting Login POST...");

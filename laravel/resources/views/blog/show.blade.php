@@ -55,7 +55,7 @@
         <!-- Post Body -->
         <div class="max-w-3xl mx-auto px-6 lg:px-12 pb-16">
             <div class="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-abyss-900 prose-h2:mt-12 prose-h3:mt-8 prose-p:leading-relaxed prose-p:text-abyss-900/75 prose-a:text-ember-600 prose-a:font-semibold prose-img:rounded-2xl prose-pre:bg-abyss-900 prose-pre:rounded-xl prose-blockquote:border-ember-500 prose-blockquote:text-abyss-900/60 prose-strong:text-abyss-900">
-                {!! $post->content !!}
+                {!! \App\Support\RichTextSanitizer::clean($post->content) !!}
             </div>
 
             <!-- Tags -->

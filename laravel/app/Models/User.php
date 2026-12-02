@@ -44,6 +44,46 @@ class User extends Authenticatable
         ];
     }
 
+    /**
+     * Effective role: the `role` column (Prisma schema) when present,
+     * otherwise the highest Spatie role assigned. Unknown = VIEWER.
+     */
+    public function effectiveRole(): \App\Enums\UserRole
+    {
+        $candidates = [];
+
+        $column = $this->getAttribute('role');
+        if ($column instanceof \App\Enums\UserRole) {
+            $candidates[] = $column;
+        } elseif (is_string($column) && ($r = \App\Enums\UserRole::fromLoose($column))) {
+            $candidates[] = $r;
+        }
+
+        try {
+            foreach ($this->getRoleNames() as $name) {
+                if ($r = \App\Enums\UserRole::fromLoose($name)) {
+                    $candidates[] = $r;
+                }
+            }
+        } catch (\Throwable $e) {
+            // Spatie tables missing — fall back to the column only.
+        }
+
+        usort($candidates, fn ($a, $b) => $b->level() <=> $a->level());
+
+        return $candidates[0] ?? \App\Enums\UserRole::VIEWER;
+    }
+
+    public function roleLevel(): int
+    {
+        return $this->effectiveRole()->level();
+    }
+
+    public function hasAtLeastRole(\App\Enums\UserRole $role): bool
+    {
+        return $this->roleLevel() >= $role->level();
+    }
+
     public function authoredPages(): HasMany
     {
         return $this->hasMany(Page::class, 'author_id');

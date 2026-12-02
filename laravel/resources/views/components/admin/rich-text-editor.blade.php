@@ -49,7 +49,7 @@
             aria-multiline="true"
             aria-label="{{ $label }}"
             data-rich-editor-surface
-        >{!! $initialValue !!}</div>
+        >{!! \App\Support\RichTextSanitizer::clean($initialValue) !!}</div>
 
         <textarea name="{{ $name }}" data-rich-editor-input class="sr-only" @if($required) required @endif>{{ $initialValue }}</textarea>
     </div>

@@ -30,7 +30,7 @@
     x-init="
         if (typeof Hls === 'undefined') {
             let script = document.createElement('script');
-            script.src = 'https://cdn.jsdelivr.net/npm/hls.js@latest';
+            script.src = '{{ asset('vendor/hls/hls-1.6.16.min.js') }}';
             script.onload = () => initHls();
             document.head.appendChild(script);
         } else {

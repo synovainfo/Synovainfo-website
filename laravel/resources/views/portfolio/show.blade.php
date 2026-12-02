@@ -23,7 +23,7 @@
 
             <div class="max-w-3xl mx-auto">
                 <div class="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-abyss-900 prose-p:text-abyss-900/75 prose-p:leading-relaxed">
-                    {!! $portfolio->description ?? '<p>Enterprise project details.</p>' !!}
+                    {!! \App\Support\RichTextSanitizer::clean($portfolio->description) ?? '<p>Enterprise project details.</p>' !!}
                 </div>
 
                 @if(count($gallery) > 0)

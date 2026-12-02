@@ -27,12 +27,15 @@ else
     echo "⚠️  Composer CLI not found in PATH, skipping composer install."
 fi
 
-# 4. Generate App Key if not set
-php artisan key:generate --force
+# 4. Generate App Key only if missing
+if ! grep -qE '^APP_KEY=base64:.{40,}' .env; then
+    php artisan key:generate --force   # first install only — rotating the key logs everyone out
+fi
 
 # 5. Fix permissions for storage and bootstrap/cache
 echo "🔒 Setting permissions for storage and bootstrap cache..."
 chmod -R 775 storage bootstrap/cache
+chmod 600 .env 2>/dev/null || true
 
 # 6. Run Database Migrations & Seeds
 echo "🗄️  Running Database Migrations..."

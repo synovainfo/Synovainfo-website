@@ -27,7 +27,7 @@
                             <dd class="mt-1 text-sm leading-6 text-slate-700 sm:col-span-2 sm:mt-0">{{ $careerApplication->phone }}</dd>
                         </div>                        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                             <dt class="text-sm font-medium leading-6 text-slate-900">Resume Url</dt>
-                            <dd class="mt-1 text-sm leading-6 text-slate-700 sm:col-span-2 sm:mt-0">{{ $careerApplication->resume_url }}</dd>
+                            <dd class="mt-1 text-sm leading-6 text-slate-700 sm:col-span-2 sm:mt-0">@if($careerApplication->resume_url)<a href="{{ route('admin.career-applications.resume', $careerApplication) }}" class="font-semibold text-orange-600 hover:text-orange-500">Download CV</a>@else — @endif</dd>
                         </div>                        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                             <dt class="text-sm font-medium leading-6 text-slate-900">Cover Letter</dt>
                             <dd class="mt-1 text-sm leading-6 text-slate-700 sm:col-span-2 sm:mt-0">{{ $careerApplication->cover_letter }}</dd>

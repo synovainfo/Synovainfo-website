@@ -4,13 +4,13 @@
 # SYNOVAINFO CMS - COMPREHENSIVE TESTING SCRIPT
 # ============================================================================
 # This script tests all CRUD operations for the CMS
-# Credentials: admin@synovainfo.com / password123
+# Credentials: export ADMIN_EMAIL and ADMIN_PASSWORD before running
 # Base URL: http://localhost:8000/admin (Default for local testing)
 
 BASE_URL="https://synovainfo.com"
 ADMIN_URL="${BASE_URL}/admin"
 EMAIL="admin@synovainfo.com"
-PASSWORD="password123"
+PASSWORD="${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}"
 COOKIE_FILE="cookies.txt"
 
 # Color codes for output

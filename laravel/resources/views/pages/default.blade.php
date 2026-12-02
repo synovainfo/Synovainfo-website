@@ -23,7 +23,7 @@
                     @foreach($page->content as $block)
                         @if(is_string($block))
                             <div class="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-abyss-900 prose-p:text-abyss-900/75 prose-p:leading-relaxed mb-10 reveal">
-                                {!! $block !!}
+                                {!! \App\Support\RichTextSanitizer::clean($block) !!}
                             </div>
                         @elseif(is_array($block))
                             @if(isset($block['heading']) || isset($block['title']))
@@ -33,7 +33,7 @@
                             @endif
                             @if(isset($block['body']) || isset($block['content']) || isset($block['text']))
                                 <div class="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-abyss-900 prose-p:text-abyss-900/75 prose-p:leading-relaxed mb-10 reveal">
-                                    {!! $block['body'] ?? $block['content'] ?? $block['text'] !!}
+                                    {!! \App\Support\RichTextSanitizer::clean($block['body'] ?? $block['content'] ?? $block['text'] ?? '') !!}
                                 </div>
                             @endif
                         @endif

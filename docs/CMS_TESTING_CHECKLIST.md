@@ -1,7 +1,7 @@
 # SYNOVAINFO CMS - COMPREHENSIVE TESTING CHECKLIST
 
 **Site:** https://synovainfo.com/admin/pages  
-**Credentials:** admin@synovainfo.com / password123  
+**Credentials:** use your own admin account (never write passwords in docs)  
 
 ---
 
@@ -10,7 +10,7 @@
 ### Test 1.1: Login Functionality
 - [ ] Navigate to `/admin`
 - [ ] Enter email: `admin@synovainfo.com`
-- [ ] Enter password: `password123`
+- [ ] Enter your password
 - [ ] Click "Login" button
 - [ ] Verify: Dashboard loads successfully
 - [ ] Verify: Session cookie is set

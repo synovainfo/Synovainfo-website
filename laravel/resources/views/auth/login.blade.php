@@ -6,6 +6,12 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>Admin Login - {{ config('app.name', 'Synova Infotech') }}</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/global/favicon.svg') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/global/favicon-32.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/global/apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -19,9 +25,7 @@
         <div class="sm:mx-auto sm:w-full sm:max-w-md">
             <div class="flex justify-center">
                 <!-- Branding / Logo -->
-                <div class="w-12 h-12 bg-orange-600 rounded-lg flex items-center justify-center shadow-lg">
-                    <span class="text-white font-bold text-xl">S</span>
-                </div>
+                <img src="{{ asset('images/global/synova-logo.svg') }}" alt="Synova Infotech Pvt Ltd" style="height:64px;width:auto;">
             </div>
             <h2 class="mt-6 text-center text-2xl font-bold leading-9 tracking-tight text-slate-900">Sign in to your account</h2>
             <p class="mt-2 text-center text-sm text-slate-500">
@@ -84,7 +88,7 @@
             </div>
             
             <p class="mt-8 text-center text-sm text-slate-500">
-                &copy; {{ date('Y') }} Synova Infotech Infotech Pvt Ltd. All rights reserved.
+                &copy; {{ date('Y') }} Synova Infotech Pvt Ltd. All rights reserved.
             </p>
         </div>
     </div>

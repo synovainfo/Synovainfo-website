@@ -18,7 +18,7 @@
             <!-- Body -->
             <div class="max-w-3xl mx-auto">
                 <div class="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-abyss-900 prose-p:text-abyss-900/75 prose-p:leading-relaxed">
-                    {!! $solution->full_description ?? '<p>Enterprise solution overview.</p>' !!}
+                    {!! \App\Support\RichTextSanitizer::clean($solution->full_description) ?? '<p>Enterprise solution overview.</p>' !!}
                 </div>
 
                 @if(count($features) > 0)

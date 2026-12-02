@@ -38,11 +38,11 @@ class MediaController extends Controller
     public function store(MediaUploadRequest $request)
     {
         $file = $request->file('file');
-        $originalName = $file->getClientOriginalName();
-        $mimeType = $file->getClientMimeType();
+        $originalName = mb_substr(basename(str_replace('\\', '/', $file->getClientOriginalName())), 0, 200);
+        $mimeType = $file->getMimeType(); // detected from content, not trusted from the browser
         $size = $file->getSize();
 
-        $path = $file->store('media', 'public');
+        $path = $file->storeAs('media', \Illuminate\Support\Str::ulid()->toBase32().'.'.$file->guessExtension(), 'public');
         $url = Storage::disk('public')->url($path);
 
         Media::create([

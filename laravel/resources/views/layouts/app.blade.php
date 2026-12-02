@@ -79,8 +79,11 @@
     <meta name="theme-color" content="#071324" media="(prefers-color-scheme: dark)">
 
     {{-- ── Icons ── --}}
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/global/favicon.svg') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/global/apple-touch-icon.svg') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/global/favicon-32.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/global/apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
     {{-- ── Fonts: Instrument Sans (body), Outfit (display), JetBrains Mono (technical) ── --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,7 +92,7 @@
 
     <!-- Dynamic JSON-LD -->
     @if(isset($seo['schema_json']))
-        <script type="application/ld+json">{!! $seo['schema_json'] !!}</script>
+        <script type="application/ld+json">{!! is_string($seo['schema_json']) ? str_replace('</', '<\/', $seo['schema_json']) : json_encode($seo['schema_json'], JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     @endif
     @stack('jsonld')
 
@@ -97,8 +100,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <!-- Alpine.js plugins + core (loads after the module so the alpine:init listener is already attached) -->
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.13.3/dist/cdn.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    <script defer src="{{ asset('vendor/alpine/alpine-collapse-3.13.3.min.js') }}"></script>
+    <script defer src="{{ asset('vendor/alpine/alpine-3.13.3.min.js') }}"></script>
 </head>
 <body class="font-sans antialiased bg-canvas text-ink selection:bg-ember-500 selection:text-white">
 
@@ -113,8 +116,8 @@
             <div class="flex justify-between items-center h-20">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('home') }}" class="font-display font-extrabold text-2xl tracking-tight text-ink">
-                        SYNOVA INFOTECH<span class="text-ember-500">.</span>
+                    <a href="{{ route('home') }}" class="text-ink" aria-label="Synova Infotech — home">
+                        <x-brand-logo :size="42" />
                     </a>
                 </div>
 
@@ -158,8 +161,8 @@
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-14">
                 <div class="col-span-1 md:col-span-1">
-                    <a href="{{ route('home') }}" class="font-display font-extrabold text-2xl tracking-tight text-white">
-                        SYNOVA INFOTECH<span class="text-ember-500">.</span>
+                    <a href="{{ route('home') }}" class="text-white" aria-label="Synova Infotech — home">
+                        <x-brand-logo :size="46" />
                     </a>
                     <p class="mt-4 text-sm text-white/50 leading-relaxed">
                         Enterprise software solutions engineered for scale, security, and performance.

@@ -7,7 +7,7 @@ return [
     | Application Name
     |--------------------------------------------------------------------------
     */
-    'name' => env('APP_NAME', 'Synova Infotech Infotech'),
+    'name' => env('APP_NAME', 'Synova Infotech'),
 
     /*
     |--------------------------------------------------------------------------
@@ -50,7 +50,7 @@ return [
     */
     'cipher' => 'AES-256-CBC',
 
-    'key' => env('APP_KEY', 'base64:UMXKatwiH2Gl2mEmpWfUkUkROMn5ZpJ4qrylTI7rPNk='),
+    'key' => env('APP_KEY'), // never hard-code a fallback key
 
     'previous_keys' => [
         ...array_filter(

@@ -58,7 +58,7 @@ async function runAudit() {
       },
       body: new URLSearchParams({
         email: "admin@synovainfotech.com",
-        password: "Admin@Synova2026!", // correct password from seed-config.ts
+        password: process.env.ADMIN_PASSWORD ?? "", // set ADMIN_PASSWORD in your shell; never hard-code
         csrfToken: csrfToken,
         json: "true"
       }).toString()

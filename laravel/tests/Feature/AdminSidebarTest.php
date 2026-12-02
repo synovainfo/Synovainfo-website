@@ -8,10 +8,12 @@ use Tests\TestCase;
 
 class AdminSidebarTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_all_admin_sidebar_routes_render_successfully(): void
     {
-        $user = User::first() ?? User::factory()->create([
-            'role' => 'super_admin',
+        $user = User::factory()->create([
+            'role' => 'SUPER_ADMIN',
         ]);
 
         $routes = [

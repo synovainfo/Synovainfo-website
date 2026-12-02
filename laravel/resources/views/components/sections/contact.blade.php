@@ -27,6 +27,7 @@
                 <div class="card-surface p-6 sm:p-8">
                     <form action="{{ route('contact.submit') }}" method="POST" class="space-y-6">
                         @csrf
+                        <x-honeypot />
                         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
                             <div>
                                 <label for="first_name" class="block text-sm font-medium text-ink mb-1.5">First Name</label>
@@ -71,7 +72,7 @@
                 <div class="relative mb-8 overflow-hidden rounded-2xl border border-surface-border shadow-lg">
                     <img
                         src="{{ asset('images/contact/office-building.webp') }}"
-                        alt="Synova Infotech Infotech office headquarters in Pune, India"
+                        alt="Synova Infotech office headquarters in Pune, India"
                         class="h-64 w-full object-cover"
                         loading="lazy"
                         width="640"

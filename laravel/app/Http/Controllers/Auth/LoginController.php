@@ -5,12 +5,14 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class LoginController extends Controller
 {
-    /**
-     * Show the login form.
-     */
+    /** Same message for every failure so attackers can't enumerate emails. */
+    private const FAILED = 'The provided credentials do not match our records.';
+
     public function showLoginForm()
     {
         return view('auth.login');
@@ -18,45 +20,53 @@ class LoginController extends Controller
 
     /**
      * Handle an authentication attempt.
+     * Brute force is limited by the 'throttle:login' route middleware
+     * (5 tries / minute per email+IP, 20 / minute per IP).
      */
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
+            'email' => ['required', 'string', 'email', 'max:255'],
+            'password' => ['required', 'string', 'max:255'],
         ]);
 
         $remember = $request->boolean('remember');
 
-        if (Auth::attempt($credentials, $remember)) {
+        // Only active accounts may sign in.
+        $attempt = $credentials + ['is_active' => true];
+
+        if (Auth::attempt($attempt, $remember)) {
             $request->session()->regenerate();
 
-            if ($request->wantsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'token' => csrf_token(),
-                    'user' => Auth::user()
-                ]);
+            $user = Auth::user();
+            try {
+                $user->forceFill(['last_login_at' => now()])->saveQuietly();
+            } catch (\Throwable $e) {
+                // Column may not exist on older schemas; never block login on it.
             }
+
+            // Upgrade the hash cost transparently if BCRYPT_ROUNDS was raised.
+            if (Hash::needsRehash($user->getAuthPassword())) {
+                $user->forceFill(['password' => Hash::make($credentials['password'])])->saveQuietly();
+            }
+
+            Log::channel(config('logging.default'))->info('admin.login.success', [
+                'user_id' => $user->getAuthIdentifier(),
+                'ip' => $request->ip(),
+            ]);
 
             return redirect()->intended('/admin');
         }
 
-        if ($request->wantsJson()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'The provided credentials do not match our records.'
-            ], 401);
-        }
+        Log::channel(config('logging.default'))->warning('admin.login.failed', [
+            'email_hash' => hash('sha256', strtolower($credentials['email'])),
+            'ip' => $request->ip(),
+            'ua' => substr((string) $request->userAgent(), 0, 200),
+        ]);
 
-        return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('email');
+        return back()->withErrors(['email' => self::FAILED])->onlyInput('email');
     }
 
-    /**
-     * Log the user out of the application.
-     */
     public function logout(Request $request)
     {
         Auth::logout();

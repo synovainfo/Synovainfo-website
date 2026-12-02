@@ -75,3 +75,24 @@ claude.md
 *.txt
 >>>>>>> c05ecdb6ad438865977435b644e98e5f97a9d67f
 
+
+# --- security: never commit these ---
+*.tar.gz
+*.zip
+*.sql
+!prisma/migrations/**/migration.sql
+*.sqlite
+*.sqlite-*
+*.db
+*.db-shm
+*.db-wal
+*.key
+*.p12
+*.pfx
+.freebuff/
+laravel/public/storage
+laravel/storage/app/private/*
+laravel/storage/app/public/*
+!laravel/storage/app/public/.gitignore
+!laravel/storage/app/public/.htaccess
+!laravel/storage/app/private/.gitignore

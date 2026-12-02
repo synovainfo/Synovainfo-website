@@ -75,6 +75,7 @@ EOF
 echo "🔐 Setting permissions..."
 cd ~/synovainfo-website
 chmod -R 775 storage bootstrap/cache
+chmod 600 .env 2>/dev/null || true
 
 if [ ! -f ".env" ]; then
     echo "⚠️ .env missing, copying .env.example..."
@@ -92,9 +93,11 @@ else
     echo "❌ Composer not found in standard paths. You may need to specify its path."
 fi
 
-# 6. Generate App Key
-echo "🔑 Generating Application Key..."
-php artisan key:generate --force
+# 6. Generate App Key (only on first install)
+echo "🔑 Checking Application Key..."
+if ! grep -qE '^APP_KEY=base64:.{40,}' .env; then
+    php artisan key:generate --force   # first install only — rotating the key logs everyone out
+fi
 
 # 7. Create storage symlink
 echo "🔗 Creating storage symlink..."

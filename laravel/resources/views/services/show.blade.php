@@ -21,7 +21,7 @@
             <div class="max-w-3xl mx-auto">
                 @if($service->full_description)
                     <div class="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-abyss-900 prose-p:text-abyss-900/75 prose-p:leading-relaxed">
-                        {!! $service->full_description !!}
+                        {!! \App\Support\RichTextSanitizer::clean($service->full_description) !!}
                     </div>
                 @endif
 

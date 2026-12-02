@@ -18,13 +18,15 @@ class UserController extends Controller
     {
         $query = User::query()->latest('created_at');
 
-        if ($request->has('search')) {
-            $search = $request->get('search');
-            $query->where('name', 'like', "%{$search}%")
+        if ($request->filled('search')) {
+            $search = mb_substr((string) $request->get('search'), 0, 100);
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
                   ->orWhere('email', 'like', "%{$search}%");
+            });
         }
 
-        $users = $query->paginate(15);
+        $users = $query->paginate(15)->withQueryString();
         return view('admin.users.index', compact('users'));
     }
 
@@ -86,6 +88,11 @@ class UserController extends Controller
 
         if (empty($data['role'])) {
             $data = \Illuminate\Support\Arr::except($data, ['role']);
+        }
+
+        // Nobody may lock themselves out or change their own role.
+        if ($user->id === auth()->id()) {
+            $data = \Illuminate\Support\Arr::except($data, ['role', 'is_active']);
         }
 
         $user->update($data);

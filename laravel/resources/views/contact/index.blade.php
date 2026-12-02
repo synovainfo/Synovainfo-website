@@ -33,6 +33,7 @@
 
                         <form action="{{ route('contact.submit') }}" method="POST" class="space-y-6">
                             @csrf
+                            <x-honeypot />
                             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
                                 <div>
                                     <label for="first_name" class="block eyebrow text-abyss-900/60 mb-2">First Name *</label>
@@ -67,7 +68,7 @@
 
                             <div>
                                 <label for="message" class="block eyebrow text-abyss-900/60 mb-2">Message *</label>
-                                <textarea id="message" name="message" rows="5" required class="mt-1 block w-full rounded-xl border-abyss-900/15 shadow-sm focus:border-ember-500 focus:ring-ember-500 sm:text-sm px-4 py-3 bg-surface-muted border focus:bg-surface-raised">{{ old('message') }}</textarea>
+                                <textarea id="message" name="message" rows="5" maxlength="5000" required class="mt-1 block w-full rounded-xl border-abyss-900/15 shadow-sm focus:border-ember-500 focus:ring-ember-500 sm:text-sm px-4 py-3 bg-surface-muted border focus:bg-surface-raised">{{ old('message') }}</textarea>
                             </div>
 
                             <button type="submit" class="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-ember-500 hover:bg-ember-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ember-500 transition-all hover:-translate-y-0.5 shadow-ember eyebrow tracking-widest">

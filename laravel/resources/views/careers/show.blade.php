@@ -60,7 +60,7 @@
                         </div>
 
                         <div class="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-abyss-900 prose-p:text-abyss-900/75 prose-p:leading-relaxed prose-li:text-abyss-900/75">
-                            {!! $career->description ?? '<p>Join Synova Infotech and help us engineer the enterprise technology ecosystem of tomorrow.</p>' !!}
+                            {!! \App\Support\RichTextSanitizer::clean($career->description) ?? '<p>Join Synova Infotech and help us engineer the enterprise technology ecosystem of tomorrow.</p>' !!}
                         </div>
                     </div>
 
@@ -135,6 +135,7 @@
 
                         <form action="{{ route('careers.apply', $career->slug) }}" method="POST" enctype="multipart/form-data" class="space-y-5">
                             @csrf
+                            <x-honeypot />
                             <div class="grid grid-cols-2 gap-4">
                                 <div>
                                     <label for="first_name" class="block eyebrow text-abyss-900/60 mb-1.5">First Name *</label>

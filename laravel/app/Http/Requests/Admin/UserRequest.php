@@ -9,9 +9,10 @@ use Illuminate\Validation\Rules\Password;
 
 class UserRequest extends FormRequest
 {
+    /** Only Super Admins manage accounts (also enforced by route middleware). */
     public function authorize(): bool
     {
-        return true;
+        return (bool) $this->user()?->hasAtLeastRole(UserRole::SUPER_ADMIN);
     }
 
     public function rules(): array
@@ -19,7 +20,7 @@ class UserRequest extends FormRequest
         $rules = [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($this->user)],
-            'is_active' => ['boolean'],
+            'is_active' => ['sometimes', 'boolean'],
             'role' => ['nullable', Rule::enum(UserRole::class)],
         ];
 
