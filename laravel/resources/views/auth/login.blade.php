@@ -25,7 +25,7 @@
         <div class="sm:mx-auto sm:w-full sm:max-w-md">
             <div class="flex justify-center">
                 <!-- Branding / Logo -->
-                <img src="{{ asset('images/global/synova-logo.svg') }}" alt="Synova Infotech Pvt Ltd" style="height:64px;width:auto;">
+                <x-brand-logo :height="72" tone="brand" />
             </div>
             <h2 class="mt-6 text-center text-2xl font-bold leading-9 tracking-tight text-slate-900">Sign in to your account</h2>
             <p class="mt-2 text-center text-sm text-slate-500">

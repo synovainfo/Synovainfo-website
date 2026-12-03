@@ -33,13 +33,25 @@ class LoginController extends Controller
 
         $remember = $request->boolean('remember');
 
-        // Only active accounts may sign in.
-        $attempt = $credentials + ['is_active' => true];
-
-        if (Auth::attempt($attempt, $remember)) {
-            $request->session()->regenerate();
-
+        if (Auth::attempt($credentials, $remember)) {
             $user = Auth::user();
+
+            // Only active accounts may sign in. (Checked after the password so
+            // it works whatever the column is called; NULL = default active.)
+            if ($user->getAttribute('is_active') !== null && ! $user->is_active) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                Log::channel(config('logging.default'))->warning('admin.login.inactive', [
+                    'user_id' => $user->getAuthIdentifier(),
+                    'ip' => $request->ip(),
+                ]);
+
+                return back()->withErrors(['email' => self::FAILED])->onlyInput('email');
+            }
+
+            $request->session()->regenerate();
             try {
                 $user->forceFill(['last_login_at' => now()])->saveQuietly();
             } catch (\Throwable $e) {

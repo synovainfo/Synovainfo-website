@@ -117,7 +117,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('home') }}" class="text-ink" aria-label="Synova Infotech — home">
-                        <x-brand-logo :size="42" />
+                        <x-brand-logo :height="52" />
                     </a>
                 </div>
 
@@ -163,7 +163,7 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-14">
                 <div class="col-span-1 md:col-span-1">
                     <a href="{{ route('home') }}" class="text-white" aria-label="Synova Infotech — home">
-                        <x-brand-logo :size="46" />
+                        <x-brand-logo :height="54" tone="light" />
                     </a>
                     <p class="mt-4 text-sm text-white/50 leading-relaxed">
                         {{ $site['site_tagline'] }}

@@ -34,7 +34,7 @@
         <!-- Logo -->
         <div class="flex h-16 items-center px-6 bg-slate-950 shrink-0 border-b border-slate-800">
             <a href="{{ route('admin.dashboard') }}" class="font-outfit font-bold text-xl tracking-tight text-white flex items-center gap-2">
-                <x-brand-logo :size="32" :sub="false" /> <span class="text-xs font-semibold text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md ml-2 tracking-widest uppercase">Admin</span>
+                <x-brand-logo :height="36" tone="light" /> <span class="text-xs font-semibold text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md ml-2 tracking-widest uppercase">Admin</span>
             </a>
         </div>
 
